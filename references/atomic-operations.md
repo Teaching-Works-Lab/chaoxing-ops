@@ -597,6 +597,7 @@
 - **编辑副本**：副本的「编辑」跳 `mooc2-ans.chaoxing.com/exam/create-exampaper?...&paperid=<新>&...`，**不带** `edit-grouppaper=true`，因此设置可改。改试卷名用 `input[name="examPaperTitle"]`；点 `.serialNumberMode[value="1"]`（题目序号 → 按题型编号），隐藏 `#serialNumberMode` 应从 `0` 变 `1`，预览各题型题号立即重置为 1 起。点「完成」→ 确认「试卷共创建 N 道题，总分 X 分，确认完成创建？」→「确定」。
 - **发布后锁定判据**：已发布卷的编辑页会带 `edit-grouppaper=true`，顶部提示「该考试已发布，无法添加删除题目或修改分值」，两个 `serialNumberMode` 都有 `class_checked_disable`，`changeQuestionSerialNumber()` 开头直接 return。不要在这上面浪费时间。
 - **重新发布**：用副本去「发布考试」，原考试保留（需要时改名为「（作废-请以新考试为准）」以免混淆）。新考试答题纸自动继承独立编号；考生信息仍按 I9 补勾「学号」「座位号」。
+- **默认规则与决策锚点**：每个题型从 1 起是**业务默认**；平台「连续编号」是错卷默认。归类≠编号，完整对照表、关键词/DOM 靶向、发布前门禁与复盘见 `exam-publish/references/question-numbering.md`（单一事实源）。流程/前馈/终检一律走 `exam-publish` Skill。
 - **验证证据**：答题纸 DOM 中客观题各 `.txChoice` 的 `dt` 序列为 `1..8 / 1..4 / 1..6`；主观题为 `1.(10分) [四题1]` 等；下载 PDF 后 `pypdf` 也能读到分块 1 起编号。
 - **首次记录**：2026-11-25。
 
